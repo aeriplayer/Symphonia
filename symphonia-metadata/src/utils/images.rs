@@ -153,7 +153,7 @@ fn parse_png(mut reader: BufReader<'_>) -> Result<ImageInfo> {
                 }
 
                 // Skip chunk data and CRC.
-                reader.ignore_bytes(u64::from(chunk_len + 4))?;
+                reader.ignore_bytes(u64::from(chunk_len) + 4)?;
             };
 
             ColorMode::Indexed(ColorPaletteInfo {
